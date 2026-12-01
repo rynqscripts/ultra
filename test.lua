@@ -30,7 +30,7 @@ local Window = WindUI:CreateWindow({
     OpenButton = {
   Title = "Rynq Hub",
   Icon = "https://www.image2url.com/r2/default/images/1796123681313-411b4e7d-19b5-4d20-af4b-837c23bd85f8.png",
-  CornerRadius = UDim.new(0,16),
+  CornerRadius = UDim.new(0,14),
   StrokeThickness = 2,
   Color = ColorSequence.new( -- only gradient 
       Color3.fromHex("#1b3554"), 
