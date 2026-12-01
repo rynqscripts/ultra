@@ -2,7 +2,7 @@ local WindUI = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/rel
 
 local Window = WindUI:CreateWindow({
     Title = "Rynq Hub", -- window title
-    Icon = "https://www.image2url.com/r2/default/images/1796135863993-5ba7e573-349a-40ea-8742-ba766569f5e9.png", -- lucide icon or "rbxassetid://" or URL. optional
+    Icon = "https://www.image2url.com/r2/default/images/1796123681313-411b4e7d-19b5-4d20-af4b-837c23bd85f8.png", -- lucide icon or "rbxassetid://" or URL. optional
     NewElements = true, -- new elements style. optional
     Author = "@just.lucass", -- window subtitle. optional
     Folder = "RynqHub", -- folder to save keys and images
