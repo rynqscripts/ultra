@@ -219,7 +219,7 @@ local Window = WindUI:CreateWindow({
 
     -- Floating draggable launcher with the Rynq logo.
     OpenButton = {
-        Title = "RYNQ  /  OBSIDIAN",
+        Title = "RYNQ",
         Icon = Logo,
         CornerRadius = UDim.new(0, 12),
         StrokeThickness = 2,
