@@ -184,12 +184,12 @@ WindUI:SetTheme("OBSIDIAN")
 local Window = WindUI:CreateWindow({
     Title = "RYNQ",
     Icon = Logo,
-    Author = "OBSIDIAN  •  PREMIUM  /  V2.1",
+    Author = "OBSIDIAN  •  PREMIUM  /  V2.3",
     Folder = "RynqHub",
 
-    Size = UDim2.fromOffset(900, 680),
-    MinSize = Vector2.new(700, 520),
-    MaxSize = Vector2.new(1320, 940),
+    Size = UDim2.fromOffset(700, 530),
+    MinSize = Vector2.new(620, 460),
+    MaxSize = Vector2.new(1080, 820),
     Position = UDim2.new(0.5, 0, 0.5, 0),
 
     Theme = "OBSIDIAN",
@@ -199,23 +199,23 @@ local Window = WindUI:CreateWindow({
     AutoScale = true,
     NewElements = true,
 
-    SideBarWidth = 220,
+    SideBarWidth = 190,
     HideSearchBar = true,
     ScrollBarEnabled = false,
     HidePanelBackground = false,
 
     BackgroundImageTransparency = 1,
     ShadowTransparency = 0.35,
-    Radius = 19,
-    ElementsRadius = 11,
+    Radius = 17,
+    ElementsRadius = 15,
 
     ToggleKey = Enum.KeyCode.RightShift,
 
     Topbar = {
-        Height = 84,
+        Height = 72,
         ButtonsType = "Mac",
     },
-    TopBarButtonIconSize = 15,
+    TopBarButtonIconSize = 16,
 
     -- Floating draggable launcher with the Rynq logo.
     OpenButton = {
@@ -254,7 +254,7 @@ Window:Tag({
 })
 
 Window:Tag({
-    Title = "V2.1",
+    Title = "V2.3",
     Icon = "sparkles",
     Color = C.Grey,
 })
@@ -797,7 +797,7 @@ About:Section({
 
 About:Paragraph({
     Title = "OBSIDIAN EDITION",
-    Desc = "Version 2.2\nInterface: WindUI\nTheme: OBSIDIAN\nComponents: Expanded showcase\nDesign: Pure monochrome",
+    Desc = "Version 2.3\nInterface: WindUI\nTheme: OBSIDIAN\nComponents: Expanded showcase\nDesign: Pure monochrome",
 })
 
 About:Button({
@@ -829,7 +829,9 @@ print("          RYNQ HUB  |  OBSIDIAN")
 print("==========================================")
 print("[RYNQ] Theme: OBSIDIAN")
 print("[RYNQ] NewElements: enabled")
-print("[RYNQ] Mac topbar: enlarged / 84px")
+print("[RYNQ] Mac topbar: 72px")
+print("[RYNQ] Compact frame: 700x530")
+print("[RYNQ] Large component styling: enabled")
 print("[RYNQ] Navigation: initialized")
 print("[RYNQ] Component lab: loaded")
 print("[RYNQ] Widgets and profile: loaded")
