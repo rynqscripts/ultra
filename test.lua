@@ -23,6 +23,19 @@ local Window = WindUI:CreateWindow({
   Height = 52,           -- Height of the topbar
   ButtonsType = "Mac" -- "Default" or "Mac" style
 }
+OpenButton = {
+  Title = "Open Example UI",
+  Icon = "monitor",
+  CornerRadius = UDim.new(0,16),
+  StrokeThickness = 2,
+  Color = ColorSequence.new( -- only gradient 
+      Color3.fromHex("FF0F7B"), 
+      Color3.fromHex("F89B29")
+  ),
+  OnlyMobile = false,
+  Enabled = true,
+  Draggable = true,
+}
     User = { -- user information located at the bottom left
         Enabled = true, -- can be toggled with Window.User:Enable() or Window.User:Disable()
         Anonymous = false, -- can be toggled with Window.User:SetAnonymous(true) --(true or false)
