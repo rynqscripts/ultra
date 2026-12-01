@@ -184,12 +184,12 @@ WindUI:SetTheme("OBSIDIAN")
 local Window = WindUI:CreateWindow({
     Title = "RYNQ",
     Icon = Logo,
-    Author = "OBSIDIAN  •  PREMIUM",
+    Author = "OBSIDIAN  •  PREMIUM  /  V2.1",
     Folder = "RynqHub",
 
-    Size = UDim2.fromOffset(680, 500),
+    Size = UDim2.fromOffset(740, 550),
     MinSize = Vector2.new(540, 380),
-    MaxSize = Vector2.new(1000, 760),
+    MaxSize = Vector2.new(1100, 820),
     Position = UDim2.new(0.5, 0, 0.5, 0),
 
     Theme = "OBSIDIAN",
@@ -206,15 +206,16 @@ local Window = WindUI:CreateWindow({
 
     BackgroundImageTransparency = 1,
     ShadowTransparency = 0.35,
-    Radius = 16,
+    Radius = 19,
     ElementsRadius = 11,
 
     ToggleKey = Enum.KeyCode.RightShift,
 
     Topbar = {
-        Height = 54,
+        Height = 76,
         ButtonsType = "Mac",
     },
+    TopBarButtonIconSize = 15,
 
     -- Floating draggable launcher with the Rynq logo.
     OpenButton = {
@@ -251,6 +252,21 @@ Window:Tag({
     Icon = "shield-check",
     Color = C.White,
 })
+
+Window:Tag({
+    Title = "V2.1",
+    Icon = "sparkles",
+    Color = C.Grey,
+})
+
+-- Extra Mac-style topbar shortcuts.
+Window:CreateTopbarButton("rynq-status", "activity", function()
+    notify("RYNQ STATUS", "OBSIDIAN is online and ready.", "check-circle")
+end, 980)
+
+Window:CreateTopbarButton("rynq-center", "crosshair", function()
+    Window:SetToTheCenter()
+end, 970)
 
 --========================================================
 -- HOME
@@ -484,6 +500,7 @@ print("          RYNQ HUB  |  OBSIDIAN")
 print("==========================================")
 print("[RYNQ] Theme: OBSIDIAN")
 print("[RYNQ] NewElements: enabled")
+print("[RYNQ] Mac topbar: enlarged / 76px")
 print("[RYNQ] Navigation: initialized")
 print("[RYNQ] Floating launcher: enabled")
 print("[RYNQ] Ready")
