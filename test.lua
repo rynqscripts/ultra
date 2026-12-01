@@ -187,9 +187,9 @@ local Window = WindUI:CreateWindow({
     Author = "OBSIDIAN  •  PREMIUM  /  V2.1",
     Folder = "RynqHub",
 
-    Size = UDim2.fromOffset(740, 550),
-    MinSize = Vector2.new(540, 380),
-    MaxSize = Vector2.new(1100, 820),
+    Size = UDim2.fromOffset(900, 680),
+    MinSize = Vector2.new(700, 520),
+    MaxSize = Vector2.new(1320, 940),
     Position = UDim2.new(0.5, 0, 0.5, 0),
 
     Theme = "OBSIDIAN",
@@ -199,7 +199,7 @@ local Window = WindUI:CreateWindow({
     AutoScale = true,
     NewElements = true,
 
-    SideBarWidth = 185,
+    SideBarWidth = 220,
     HideSearchBar = true,
     ScrollBarEnabled = false,
     HidePanelBackground = false,
@@ -212,7 +212,7 @@ local Window = WindUI:CreateWindow({
     ToggleKey = Enum.KeyCode.RightShift,
 
     Topbar = {
-        Height = 76,
+        Height = 84,
         ButtonsType = "Mac",
     },
     TopBarButtonIconSize = 15,
@@ -351,6 +351,335 @@ Player:Button({
     end,
 })
 
+
+--========================================================
+-- COMPONENTS PLAYGROUND
+--========================================================
+
+local Components = Window:Tab({
+    Title = "Components",
+    Icon = "blocks",
+    Desc = "Interactive WindUI component showcase",
+})
+
+Components:Section({
+    Title = "Live component showcase",
+    Icon = "component",
+})
+
+Components:Paragraph({
+    Title = "THE RYNQ COMPONENT LAB",
+    Desc = "Explore toggles, sliders, selectors, text fields, keybinds, dialogs and action buttons. These are UI demonstrations and do not change game mechanics.",
+    Buttons = {
+        {
+            Title = "Test notification",
+            Icon = "bell",
+            Callback = function()
+                notify("COMPONENT LAB", "Your component actions are working.", "check-circle")
+            end,
+        },
+    },
+})
+
+Components:Divider()
+
+Components:Section({
+    Title = "Switches & sliders",
+    Icon = "sliders-horizontal",
+})
+
+Components:Toggle({
+    Title = "Example toggle",
+    Desc = "A standard interactive switch.",
+    Icon = "toggle-right",
+    Value = true,
+    Callback = function(value)
+        notify("TOGGLE UPDATED", "Example toggle: " .. tostring(value), "toggle-right")
+    end,
+})
+
+Components:Toggle({
+    Title = "Notifications",
+    Desc = "Demo preference switch.",
+    Icon = "bell",
+    Value = false,
+    Callback = function(value)
+        print("[RYNQ] Demo notifications:", value)
+    end,
+})
+
+Components:Toggle({
+    Title = "Compact labels",
+    Desc = "Another independent demo switch.",
+    Icon = "text",
+    Value = false,
+    Callback = function(value)
+        print("[RYNQ] Compact labels:", value)
+    end,
+})
+
+Components:Slider({
+    Title = "Scale preview",
+    Desc = "Demo slider from 50% to 150%.",
+    Step = 5,
+    Value = {
+        Min = 50,
+        Max = 150,
+        Default = 100,
+    },
+    Callback = function(value)
+        print("[RYNQ] Scale preview:", value)
+    end,
+})
+
+Components:Slider({
+    Title = "Animation speed",
+    Desc = "Demo value from 1 to 10.",
+    Step = 1,
+    Value = {
+        Min = 1,
+        Max = 10,
+        Default = 5,
+    },
+    Callback = function(value)
+        print("[RYNQ] Animation speed:", value)
+    end,
+})
+
+Components:Divider()
+
+Components:Section({
+    Title = "Selectors",
+    Icon = "list-filter",
+})
+
+Components:Dropdown({
+    Title = "Select a style",
+    Desc = "Choose one sample interface style.",
+    Values = { "Obsidian", "Midnight", "Silver", "Classic" },
+    Value = "Obsidian",
+    Callback = function(value)
+        notify("STYLE SELECTED", tostring(value), "palette")
+    end,
+})
+
+Components:Dropdown({
+    Title = "Choose modules",
+    Desc = "Multi-select demonstration.",
+    Values = { "Dashboard", "Player card", "Notifications", "Animations", "Widgets" },
+    Value = { "Dashboard", "Notifications" },
+    Multi = true,
+    AllowNone = true,
+    Callback = function(values)
+        print("[RYNQ] Selected modules:", game:GetService("HttpService"):JSONEncode(values))
+    end,
+})
+
+Components:Divider()
+
+Components:Section({
+    Title = "Text fields",
+    Icon = "text-cursor-input",
+})
+
+Components:Input({
+    Title = "Display name",
+    Desc = "Enter a sample display name.",
+    Value = "Rynq User",
+    InputIcon = "user",
+    Placeholder = "Type something...",
+    Callback = function(value)
+        print("[RYNQ] Display name input:", value)
+    end,
+})
+
+Components:Input({
+    Title = "Notes",
+    Desc = "Multi-line text area example.",
+    Value = "",
+    InputIcon = "notebook-pen",
+    Type = "Textarea",
+    Placeholder = "Write your notes here...",
+    Callback = function(value)
+        print("[RYNQ] Notes updated:", #tostring(value), "characters")
+    end,
+})
+
+Components:Divider()
+
+Components:Section({
+    Title = "Keybind & actions",
+    Icon = "keyboard",
+})
+
+Components:Keybind({
+    Title = "Demo keybind",
+    Desc = "Select a key to trigger a sample notification.",
+    Value = "G",
+    Callback = function(value)
+        notify("KEYBIND CHANGED", "Selected key: " .. tostring(value), "keyboard")
+    end,
+})
+
+Components:Button({
+    Title = "Open confirmation dialog",
+    Desc = "Preview the native WindUI dialog component.",
+    Icon = "message-square",
+    Callback = function()
+        local Dialog = Window:Dialog({
+            Icon = "shield-check",
+            Title = "RYNQ confirmation",
+            Content = "This is a sample confirmation dialog for the component showcase.",
+            Buttons = {
+                {
+                    Title = "Confirm",
+                    Callback = function()
+                        notify("CONFIRMED", "Dialog confirmation received.", "check")
+                    end,
+                },
+                {
+                    Title = "Cancel",
+                    Callback = function()
+                        notify("CANCELLED", "Dialog closed.", "x")
+                    end,
+                },
+            },
+        })
+        Dialog:Show()
+    end,
+})
+
+Components:Button({
+    Title = "Reset demo values",
+    Desc = "Restore the sample controls to their defaults.",
+    Icon = "rotate-ccw",
+    Callback = function()
+        notify("DEMO RESET", "Reopen the tab to view the default examples.", "refresh-cw")
+    end,
+})
+
+--========================================================
+-- WIDGETS
+--========================================================
+
+local Widgets = Window:Tab({
+    Title = "Widgets",
+    Icon = "layout-dashboard",
+    Desc = "Cards, status panels and utility actions",
+})
+
+Widgets:Section({
+    Title = "Status cards",
+    Icon = "activity",
+})
+
+Widgets:Paragraph({
+    Title = "SYSTEM STATUS",
+    Desc = "RYNQ HUB  •  ONLINE\nINTERFACE  •  OBSIDIAN\nCOMPONENTS  •  LOADED\nBUILD  •  V2.2",
+})
+
+Widgets:Paragraph({
+    Title = "QUICK TIP",
+    Desc = "Use RightShift to show or hide the interface. Drag the floating Rynq launcher to reposition it.",
+    Buttons = {
+        {
+            Title = "Got it",
+            Icon = "check",
+            Callback = function()
+                notify("TIP SAVED", "You're ready to explore Rynq Hub.", "check")
+            end,
+        },
+    },
+})
+
+Widgets:Divider()
+
+Widgets:Section({
+    Title = "Quick utilities",
+    Icon = "wrench",
+})
+
+Widgets:Button({
+    Title = "Show current player",
+    Desc = "Display the local player's name.",
+    Icon = "user-round",
+    Callback = function()
+        notify("CURRENT PLAYER", player.Name .. "  /  " .. player.DisplayName, "user")
+    end,
+})
+
+Widgets:Button({
+    Title = "Copy UserId",
+    Desc = "Copy your Roblox UserId if clipboard support is available.",
+    Icon = "copy",
+    Callback = function()
+        if setclipboard then
+            setclipboard(tostring(player.UserId))
+            notify("COPIED", "UserId copied to clipboard.", "check")
+        else
+            notify("NOT SUPPORTED", "Clipboard is unavailable in this executor.", "alert-circle")
+        end
+    end,
+})
+
+Widgets:Button({
+    Title = "Preview status dialog",
+    Desc = "Open a small Rynq information dialog.",
+    Icon = "info",
+    Callback = function()
+        local Dialog = Window:Dialog({
+            Icon = "info",
+            Title = "About OBSIDIAN",
+            Content = "Rynq Hub is using the OBSIDIAN monochrome interface.",
+            Buttons = {
+                {
+                    Title = "Close",
+                    Callback = function()
+                        print("[RYNQ] Info dialog closed")
+                    end,
+                },
+            },
+        })
+        Dialog:Show()
+    end,
+})
+
+--========================================================
+-- PROFILE
+--========================================================
+
+local Profile = Window:Tab({
+    Title = "Profile",
+    Icon = "contact-round",
+    Desc = "Your local session profile",
+})
+
+Profile:Section({
+    Title = "Player identity",
+    Icon = "user-round",
+})
+
+Profile:Paragraph({
+    Title = tostring(player.DisplayName),
+    Desc = "@" .. tostring(player.Name)
+        .. "\nUser ID: " .. tostring(player.UserId)
+        .. "\nAccount age: " .. tostring(player.AccountAge) .. " days",
+})
+
+Profile:Button({
+    Title = "Copy profile username",
+    Icon = "copy",
+    Callback = function()
+        if setclipboard then
+            setclipboard("@" .. player.Name)
+            notify("PROFILE COPIED", "Username copied.", "check")
+        else
+            notify("UNAVAILABLE", "Clipboard access is not supported.", "alert-circle")
+        end
+    end,
+})
+
+
 --========================================================
 -- VISUALS
 --========================================================
@@ -468,7 +797,7 @@ About:Section({
 
 About:Paragraph({
     Title = "OBSIDIAN EDITION",
-    Desc = "Version 2.0\nInterface: WindUI\nTheme: OBSIDIAN\nDesign: Pure monochrome",
+    Desc = "Version 2.2\nInterface: WindUI\nTheme: OBSIDIAN\nComponents: Expanded showcase\nDesign: Pure monochrome",
 })
 
 About:Button({
@@ -500,8 +829,10 @@ print("          RYNQ HUB  |  OBSIDIAN")
 print("==========================================")
 print("[RYNQ] Theme: OBSIDIAN")
 print("[RYNQ] NewElements: enabled")
-print("[RYNQ] Mac topbar: enlarged / 76px")
+print("[RYNQ] Mac topbar: enlarged / 84px")
 print("[RYNQ] Navigation: initialized")
+print("[RYNQ] Component lab: loaded")
+print("[RYNQ] Widgets and profile: loaded")
 print("[RYNQ] Floating launcher: enabled")
 print("[RYNQ] Ready")
 print("==========================================")
