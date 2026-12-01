@@ -1,333 +1,410 @@
+--========================================================
+--                    R Y N Q   H U B
+--                  O B S I D I A N
+--          Premium monochrome WindUI interface
+--========================================================
+
+-- Load WindUI safely
+local loaded, WindUI = pcall(function()
+    return loadstring(game:HttpGet(
+        "https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"
+    ))()
+end)
+
+if not loaded or not WindUI then
+    warn("[RYNQ] WindUI failed to load: " .. tostring(WindUI))
+    return
+end
 
 --========================================================
---                   R Y N Q   H U B
---                    OBSIDIAN UI
---========================================================
-
-local WindUI = loadstring(game:HttpGet(
-    "https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"
-))()
-
---========================================================
---                       ASSETS
+-- ASSETS & PALETTE
 --========================================================
 
 local Logo = "https://www.image2url.com/r2/default/images/1796123681313-411b4e7d-19b5-4d20-af4b-837c23bd85f8.png"
 
---========================================================
---                       COLORS
---========================================================
+local C = {
+    Black = Color3.fromRGB(0, 0, 0),
+    White = Color3.fromRGB(255, 255, 255),
+    Grey = Color3.fromRGB(155, 155, 155),
+    MidGrey = Color3.fromRGB(85, 85, 85),
+    Dark = Color3.fromRGB(16, 16, 16),
 
-local White = Color3.fromRGB(255,255,255)
-local Black = Color3.fromRGB(0,0,0)
-local Grey = Color3.fromRGB(150,150,150)
+    -- Semantic status colors; these are intentionally not theme accents.
+    Success = Color3.fromRGB(46, 204, 113),
+    Warning = Color3.fromRGB(255, 174, 0),
+    Danger = Color3.fromRGB(239, 68, 68),
+    Info = Color3.fromRGB(59, 130, 246),
+}
+
+local function notify(title, message, icon)
+    WindUI:Notify({
+        Title = title,
+        Content = message,
+        Icon = icon or "info",
+        Duration = 3,
+    })
+end
 
 --========================================================
---                    OBSIDIAN THEME
+-- OBSIDIAN THEME
 --========================================================
 
 WindUI:AddTheme({
     Name = "OBSIDIAN",
 
-    Primary = White,
-    White = White,
-    Black = Black,
+    Primary = C.White,
+    White = C.White,
+    Black = C.Black,
 
-    Dialog = Black,
+    Dialog = C.Dark,
 
-    Background = Black,
+    Background = C.Black,
     BackgroundTransparency = 0,
+    Hover = C.White,
 
-    Hover = White,
+    PanelBackground = C.White,
+    PanelBackgroundTransparency = 0.965,
 
-    PanelBackground = White,
-    PanelBackgroundTransparency = 0.96,
+    WindowBackground = C.Black,
+    WindowShadow = C.Black,
 
-    WindowBackground = Black,
-    WindowShadow = Black,
+    WindowTopbarTitle = C.White,
+    WindowTopbarAuthor = C.Grey,
+    WindowTopbarIcon = C.White,
+    WindowTopbarButtonIcon = C.White,
 
-    WindowTopbarTitle = White,
-    WindowTopbarAuthor = Grey,
-    WindowTopbarIcon = White,
-    WindowTopbarButtonIcon = White,
+    WindowSearchBarBackground = C.Dark,
 
-    WindowSearchBarBackground = Black,
-
-    TabBackground = White,
-    TabBackgroundHover = White,
+    -- Navigation
+    TabBackground = C.White,
+    TabBackgroundHover = C.White,
     TabBackgroundHoverTransparency = 0.94,
-
-    TabBackgroundActive = White,
+    TabBackgroundActive = C.White,
     TabBackgroundActiveTransparency = 0.88,
-
-    TabText = White,
+    TabText = C.White,
     TabTextTransparency = 0.35,
     TabTextTransparencyActive = 0,
-
-    TabTitle = White,
-    TabIcon = White,
-    TabIconTransparency = 0.4,
+    TabTitle = C.White,
+    TabIcon = C.White,
+    TabIconTransparency = 0.38,
     TabIconTransparencyActive = 0,
-
     TabBorderTransparency = 1,
-    TabBorderTransparencyActive = 0.6,
-    TabBorder = White,
+    TabBorderTransparencyActive = 0.65,
+    TabBorder = C.White,
 
-    ElementBackground = White,
+    -- Elements
+    ElementBackground = C.White,
     ElementBackgroundTransparency = 0.94,
-
     ElementBackgroundHover = WindUI.Creator:AddColor(
         "ElementBackground",
         "#FFFFFF",
         0.12
     ),
+    ElementTitle = C.White,
+    ElementDesc = C.Grey,
+    ElementIcon = C.White,
 
-    ElementTitle = White,
-    ElementDesc = Grey,
-    ElementIcon = White,
-
-    PopupBackground = Black,
+    -- Popups
+    PopupBackground = C.Dark,
     PopupBackgroundTransparency = "BackgroundTransparency",
-    PopupTitle = White,
-    PopupContent = White,
-    PopupIcon = White,
+    PopupTitle = C.White,
+    PopupContent = C.White,
+    PopupIcon = C.White,
 
-    DialogBackground = Black,
+    -- Dialogs
+    DialogBackground = C.Dark,
     DialogBackgroundTransparency = "BackgroundTransparency",
-    DialogTitle = White,
-    DialogContent = White,
-    DialogIcon = White,
+    DialogTitle = C.White,
+    DialogContent = C.White,
+    DialogIcon = C.White,
 
-    Toggle = Grey,
-    ToggleBar = White,
+    -- Toggles
+    Toggle = C.MidGrey,
+    ToggleBar = C.White,
 
-    Checkbox = Color3.fromHex("#FFFFFF"),
-    CheckboxIcon = Black,
-    CheckboxBorder = White,
-    CheckboxBorderTransparency = 0.75,
+    -- Checkboxes
+    Checkbox = C.White,
+    CheckboxIcon = C.Black,
+    CheckboxBorder = C.White,
+    CheckboxBorderTransparency = 0.7,
 
-    SliderIcon = White,
-    Slider = White,
-    SliderThumb = White,
-    SliderIconFrom = White,
-    SliderIconTo = White,
+    -- Sliders
+    SliderIcon = C.White,
+    Slider = C.White,
+    SliderThumb = C.White,
+    SliderIconFrom = C.White,
+    SliderIconTo = C.White,
 
-    Tooltip = Color3.fromHex("#333333"),
-    TooltipText = White,
-    TooltipSecondary = Grey,
-    TooltipSecondaryText = White,
+    -- Tooltips
+    Tooltip = Color3.fromRGB(45, 45, 45),
+    TooltipText = C.White,
+    TooltipSecondary = C.Grey,
+    TooltipSecondaryText = C.Black,
 
-    TabSectionIcon = White,
-    SectionIcon = White,
-
-    SectionExpandIcon = White,
+    -- Sections
+    TabSectionIcon = C.White,
+    SectionIcon = C.White,
+    SectionExpandIcon = C.White,
     SectionExpandIconTransparency = 0.4,
-
-    SectionBox = White,
-    SectionBoxTransparency = 0.96,
-    SectionBoxBorder = White,
-    SectionBoxBorderTransparency = 0.75,
-
-    SectionBoxBackground = White,
+    SectionBox = C.White,
+    SectionBoxTransparency = 0.965,
+    SectionBoxBorder = C.White,
+    SectionBoxBorderTransparency = 0.78,
+    SectionBoxBackground = C.White,
     SectionBoxBackgroundTransparency = 0.97,
 
-    SearchBarBorder = White,
-    SearchBarBorderTransparency = 0.75,
+    -- Search
+    SearchBarBorder = C.White,
+    SearchBarBorderTransparency = 0.78,
 
-    Notification = Black,
-    NotificationTitle = White,
+    -- Notifications
+    Notification = C.Dark,
+    NotificationTitle = C.White,
     NotificationTitleTransparency = 0,
-    NotificationContent = White,
-    NotificationContentTransparency = 0.4,
-    NotificationDuration = White,
-    NotificationDurationTransparency = 0.9,
-    NotificationBorder = White,
-    NotificationBorderTransparency = 0.7,
+    NotificationContent = C.White,
+    NotificationContentTransparency = 0.35,
+    NotificationDuration = C.White,
+    NotificationDurationTransparency = 0.88,
+    NotificationBorder = C.White,
+    NotificationBorderTransparency = 0.72,
 
-    DropdownTabBorder = White,
+    DropdownTabBorder = C.White,
 
-    LabelBackground = White,
+    LabelBackground = C.White,
     LabelBackgroundTransparency = 0.95,
 })
 
+-- Apply theme before creating the window
+WindUI:SetTheme("OBSIDIAN")
+
 --========================================================
---                     MAIN WINDOW
+-- WINDOW
 --========================================================
 
 local Window = WindUI:CreateWindow({
-    Title = "R Y N Q",
-
+    Title = "RYNQ",
     Icon = Logo,
-
-    Author = "OBSIDIAN EDITION",
-
+    Author = "OBSIDIAN  •  PREMIUM",
     Folder = "RynqHub",
 
-    Size = UDim2.fromOffset(650, 480),
-
-    MinSize = Vector2.new(500, 350),
-    MaxSize = Vector2.new(950, 700),
+    Size = UDim2.fromOffset(680, 500),
+    MinSize = Vector2.new(540, 380),
+    MaxSize = Vector2.new(1000, 760),
+    Position = UDim2.new(0.5, 0, 0.5, 0),
 
     Theme = "OBSIDIAN",
-
     Transparent = false,
+    Acrylic = false,
     Resizable = true,
+    AutoScale = true,
+    NewElements = true,
 
-    -- Horizontal navigation
-    SideBarWidth = 150,
-
+    SideBarWidth = 185,
     HideSearchBar = true,
     ScrollBarEnabled = false,
+    HidePanelBackground = false,
 
     BackgroundImageTransparency = 1,
+    ShadowTransparency = 0.35,
+    Radius = 16,
+    ElementsRadius = 11,
 
-    Radius = 14,
-    ElementsRadius = 10,
-
-    NewElements = true,
-    Acrylic = false,
-    AutoScale = true,
+    ToggleKey = Enum.KeyCode.RightShift,
 
     Topbar = {
-        Height = 55,
+        Height = 54,
         ButtonsType = "Mac",
     },
 
-    --====================================================
-    --                 FLOATING LAUNCHER
-    --====================================================
-
+    -- Floating draggable launcher with the Rynq logo.
     OpenButton = {
-        Title = "RYNQ  |  OBSIDIAN",
-
+        Title = "RYNQ  /  OBSIDIAN",
         Icon = Logo,
-
-        CornerRadius = UDim.new(0, 14),
-
+        CornerRadius = UDim.new(0, 13),
         StrokeThickness = 2,
-
         Color = ColorSequence.new({
-            ColorSequenceKeypoint.new(
-                0,
-                Black
-            ),
-
-            ColorSequenceKeypoint.new(
-                0.5,
-                Color3.fromRGB(65,65,65)
-            ),
-
-            ColorSequenceKeypoint.new(
-                1,
-                White
-            ),
+            ColorSequenceKeypoint.new(0, C.Black),
+            ColorSequenceKeypoint.new(0.48, Color3.fromRGB(55, 55, 55)),
+            ColorSequenceKeypoint.new(1, C.White),
         }),
-
         OnlyMobile = false,
         Enabled = true,
         Draggable = true,
+        Scale = 1,
     },
 
     User = {
         Enabled = true,
         Anonymous = false,
-
         Callback = function()
-            print("[RYNQ] Profile opened")
+            notify("RYNQ PROFILE", "Profile panel selected.", "user")
         end,
     },
 })
 
 --========================================================
---                      WINDOW TAG
+-- TOPBAR BRANDING
 --========================================================
 
 Window:Tag({
     Title = "OBSIDIAN",
     Icon = "shield-check",
-    Color = White,
+    Color = C.White,
 })
 
 --========================================================
---                       HOME TAB
+-- HOME
 --========================================================
 
 local Home = Window:Tab({
-    Title = "Home",
+    Title = "Overview",
     Icon = "house",
-    Desc = "Main dashboard",
+    Desc = "Your Rynq command center",
 })
 
 Home:Section({
-    Title = "Welcome to Rynq",
+    Title = "Welcome back",
+    Icon = "sparkles",
 })
 
 Home:Paragraph({
-    Title = "OBSIDIAN",
-    Desc = "Pure black. Pure white. A new Rynq experience.",
+    Title = "RYNQ  /  OBSIDIAN",
+    Desc = "A clean, monochrome interface. Built around pure black, pure white, and carefully balanced details.",
 })
 
 Home:Divider()
 
+Home:Section({
+    Title = "Quick actions",
+    Icon = "zap",
+})
+
 Home:Button({
-    Title = "Center Window",
-    Icon = "maximize",
+    Title = "Show welcome notification",
+    Desc = "Preview the OBSIDIAN notification style.",
+    Icon = "bell",
+    Callback = function()
+        notify("WELCOME TO RYNQ", "OBSIDIAN is ready.", "sparkles")
+    end,
+})
+
+Home:Button({
+    Title = "Center interface",
+    Desc = "Move the window back to the center of your screen.",
+    Icon = "focus",
     Callback = function()
         Window:SetToTheCenter()
+        notify("WINDOW CENTERED", "The interface has been repositioned.", "check")
     end,
 })
 
 --========================================================
---                      VISUALS TAB
+-- PLAYER
+--========================================================
+
+local Player = Window:Tab({
+    Title = "Player",
+    Icon = "user-round",
+    Desc = "Local player information",
+})
+
+Player:Section({
+    Title = "Session",
+    Icon = "activity",
+})
+
+local player = game:GetService("Players").LocalPlayer
+
+Player:Paragraph({
+    Title = "PLAYER",
+    Desc = "Username: " .. tostring(player.Name)
+        .. "\nDisplay name: " .. tostring(player.DisplayName)
+        .. "\nUser ID: " .. tostring(player.UserId),
+})
+
+Player:Button({
+    Title = "Copy username",
+    Icon = "copy",
+    Callback = function()
+        if setclipboard then
+            setclipboard(player.Name)
+            notify("COPIED", "Username copied to clipboard.", "check")
+        else
+            notify("UNAVAILABLE", "Clipboard access is not supported by this executor.", "alert-circle")
+        end
+    end,
+})
+
+--========================================================
+-- VISUALS
 --========================================================
 
 local Visuals = Window:Tab({
     Title = "Visuals",
-    Icon = "eye",
-    Desc = "Visual configuration",
+    Icon = "palette",
+    Desc = "Theme and interface appearance",
 })
 
 Visuals:Section({
-    Title = "Appearance",
+    Title = "Theme",
+    Icon = "contrast",
 })
 
 Visuals:Paragraph({
-    Title = "OBSIDIAN THEME",
-    Desc = "Monochrome design with white borders and deep black backgrounds.",
+    Title = "OBSIDIAN",
+    Desc = "Pure black surfaces, pure white typography, subtle borders, and neutral grey supporting text.",
 })
 
 Visuals:Button({
-    Title = "Apply OBSIDIAN",
-    Icon = "palette",
+    Title = "Apply OBSIDIAN theme",
+    Icon = "paintbrush",
     Callback = function()
         WindUI:SetTheme("OBSIDIAN")
+        notify("THEME APPLIED", "OBSIDIAN is now active.", "check")
     end,
 })
 
+Visuals:Section({
+    Title = "Theme palette",
+    Icon = "swatch-book",
+})
+
+Visuals:Paragraph({
+    Title = "CORE COLORS",
+    Desc = "BLACK  #000000\nWHITE  #FFFFFF\nGREY  #9B9B9B",
+})
+
+Visuals:Paragraph({
+    Title = "STATUS COLORS",
+    Desc = "Success: Green\nWarning: Amber\nError: Red\nInformation: Blue\nThese are reserved for status feedback, not the main interface palette.",
+})
+
 --========================================================
---                     SETTINGS TAB
+-- SETTINGS
 --========================================================
 
 local Settings = Window:Tab({
     Title = "Settings",
     Icon = "settings",
-    Desc = "Interface configuration",
+    Desc = "Window controls and preferences",
 })
 
 Settings:Section({
-    Title = "Window",
+    Title = "Window controls",
+    Icon = "panels-top-left",
 })
 
 Settings:Button({
-    Title = "Center Window",
+    Title = "Center window",
     Icon = "crosshair",
     Callback = function()
         Window:SetToTheCenter()
+        notify("DONE", "Window centered.", "check")
     end,
 })
 
 Settings:Button({
-    Title = "Fullscreen",
+    Title = "Toggle fullscreen",
     Icon = "maximize",
     Callback = function()
         Window:ToggleFullscreen()
@@ -335,16 +412,59 @@ Settings:Button({
 })
 
 Settings:Section({
-    Title = "Information",
+    Title = "Launcher",
+    Icon = "app-window",
 })
 
 Settings:Paragraph({
-    Title = "RYNQ HUB",
-    Desc = "OBSIDIAN Edition | Version 1.0",
+    Title = "FLOATING RYNQ BUTTON",
+    Desc = "The draggable OBSIDIAN launcher uses your Rynq logo and a black-to-white edge gradient. Press RightShift to toggle the interface.",
+})
+
+Settings:Button({
+    Title = "Show launcher",
+    Icon = "mouse-pointer-2",
+    Callback = function()
+        Window:EditOpenButton({
+            Enabled = true,
+            Title = "RYNQ  /  OBSIDIAN",
+            Icon = Logo,
+            Draggable = true,
+        })
+        notify("LAUNCHER ENABLED", "The floating launcher is enabled.", "check")
+    end,
 })
 
 --========================================================
---                     INITIALIZATION
+-- ABOUT
+--========================================================
+
+local About = Window:Tab({
+    Title = "About",
+    Icon = "info",
+    Desc = "About this interface",
+})
+
+About:Section({
+    Title = "RYNQ HUB",
+    Icon = "shield",
+})
+
+About:Paragraph({
+    Title = "OBSIDIAN EDITION",
+    Desc = "Version 2.0\nInterface: WindUI\nTheme: OBSIDIAN\nDesign: Pure monochrome",
+})
+
+About:Button({
+    Title = "Show status",
+    Icon = "activity",
+    Callback = function()
+        notify("RYNQ STATUS", "The interface is running.", "check")
+    end,
+})
+
+--========================================================
+-- LIFECYCLE
 --========================================================
 
 Window:OnOpen(function()
@@ -355,4 +475,16 @@ Window:OnClose(function()
     print("[RYNQ] OBSIDIAN closed")
 end)
 
-print("[RYNQ] OBSIDIAN loaded successfully")
+Window:OnDestroy(function()
+    print("[RYNQ] OBSIDIAN destroyed")
+end)
+
+print("==========================================")
+print("          RYNQ HUB  |  OBSIDIAN")
+print("==========================================")
+print("[RYNQ] Theme: OBSIDIAN")
+print("[RYNQ] NewElements: enabled")
+print("[RYNQ] Navigation: initialized")
+print("[RYNQ] Floating launcher: enabled")
+print("[RYNQ] Ready")
+print("==========================================")
