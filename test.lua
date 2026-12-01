@@ -1,6 +1,6 @@
 local WindUI = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"))()
 
-local Window = WindUI:CreateWindow({
+local Window = WindUI{
     Title = "Rynq Hub", -- window title
     Icon = "https://www.image2url.com/r2/default/images/1796123681313-411b4e7d-19b5-4d20-af4b-837c23bd85f8.png", -- lucide icon or "rbxassetid://" or URL. optional
     NewElements = true, -- new elements style. optional
@@ -11,7 +11,7 @@ local Window = WindUI:CreateWindow({
     MinSize = Vector2.new(560, 350), -- minimal window size
     MaxSize = Vector2.new(850, 560), -- maximum window size
     Transparent = false, -- window transparency
-    Theme = "Midnight", -- library theme
+    Theme = "Indigo", -- library theme
     Resizable = true, -- the ability to rezize window
     SideBarWidth = 200, -- sidebar (tabs) width
     HideSearchBar = true, -- hide search bar
@@ -30,7 +30,7 @@ local Window = WindUI:CreateWindow({
     OpenButton = {
   Title = "Rynq Hub",
   Icon = "https://www.image2url.com/r2/default/images/1796123681313-411b4e7d-19b5-4d20-af4b-837c23bd85f8.png",
-  CornerRadius = UDim.new(0,12),
+  CornerRadius = UDim.new(0,13),
   StrokeThickness = 2,
   Color = ColorSequence.new( -- only gradient 
       Color3.fromHex("#1b3554"), 
@@ -41,4 +41,4 @@ local Window = WindUI:CreateWindow({
   Draggable = true,
 
 },
-})
+}
