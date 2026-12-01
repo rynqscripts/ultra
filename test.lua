@@ -220,7 +220,7 @@ local Window = WindUI:CreateWindow({
     OpenButton = {
         Title = "RYNQ  /  OBSIDIAN",
         Icon = Logo,
-        CornerRadius = UDim.new(0, 13),
+        CornerRadius = UDim.new(0, 12),
         StrokeThickness = 2,
         Color = ColorSequence.new({
             ColorSequenceKeypoint.new(0, C.Black),
